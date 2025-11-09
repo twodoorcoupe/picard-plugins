@@ -167,7 +167,9 @@ class LrclibLyricsOptions(OptionsPage):
     TITLE = "Lrclib Lyrics"
     PARENT = "plugins"
 
-    __default_naming = "%filename%.lrc"
+    # By default, use a path for the LRC file in the same folder as
+    # the music file so as not to store the LRC files "somewhere"
+    __default_naming = f"%folderpath%{os.sep}%filename%.lrc"
 
     options = [
         config.BoolOption("setting", ADD_UNSYNCED_LYRICS, True),
